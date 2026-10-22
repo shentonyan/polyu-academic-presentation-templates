@@ -1,0 +1,101 @@
+% Compile twice with XeLaTeX from this directory (or set this file as Overleaf main).
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme[style=minimal]{PolyUReference}
+\usepackage{booktabs}
+\usepackage{amsmath}
+% Chinese option: uncomment with XeLaTeX; Fandol fonts are included in TeX Live.
+% \usepackage[fontset=fandol]{ctex}
+\title[Course / Research Presentation]{Your Presentation Title}
+\subtitle{Course report, research seminar or academic presentation}
+\author{Your Name}
+\institute{Department / Programme\\University or Organisation}
+\date{\today}
+\begin{document}
+\begin{frame}[plain,noframenumbering]\titlepage\end{frame}
+\begin{frame}{Presentation Outline}\tableofcontents[hideallsubsections]\end{frame}
+\section{Introduction}
+\begin{frame}{Motivation and Research Question}
+ \textbf{A clear question helps the audience follow the argument.}
+ \begin{itemize}
+  \item Describe the practical or theoretical problem.
+  \item Explain the limitation in existing approaches.
+  \item State the question addressed in this presentation.
+ \end{itemize}
+ \begin{block}{Contribution}
+  Replace this text with one specific contribution and its scope.
+ \end{block}
+\end{frame}
+\section{Methods}
+\begin{frame}{Model and Notation}
+ \begin{columns}[T,onlytextwidth]
+  \column{.48\textwidth}
+   \textbf{Model formulation}
+   \[\hat\theta=\arg\min_{\theta}\frac{1}{n}\sum_{i=1}^{n}\bigl(y_i-f_\theta(x_i)\bigr)^2\]
+   \begin{itemize}
+    \item $x_i$: input features
+    \item $y_i$: observed outcome
+    \item $\theta$: model parameters
+   \end{itemize}
+  \column{.47\textwidth}
+   \textbf{Evaluation design}
+   \begin{enumerate}
+    \item Define the sample and outcome.
+    \item Separate training and evaluation data.
+    \item Compare with a suitable baseline.
+    \item Report limitations and uncertainty.
+   \end{enumerate}
+ \end{columns}
+ \sources{Illustrative notation; replace with your model and sources.}
+\end{frame}
+\section{Results}
+\begin{frame}{Comparison Table}
+ \exhibit{1}{A reusable academic table layout}
+ \centering
+ \begin{tabular}{@{}llll@{}}
+  \toprule
+  Approach & Inputs & Main assumption & Evaluation \\
+  \midrule
+  Baseline & Reference data & Simple structure & To be filled \\
+  Proposed method & Study data & Stated explicitly & To be filled \\
+  Robustness check & Alternative sample & Changed condition & To be filled \\
+  \bottomrule
+ \end{tabular}
+ \par\vspace{5mm}\raggedright
+ \alert{Replace the example entries with verified results.}
+ \sources{Layout example only; no empirical results are asserted.}
+\end{frame}
+\begin{frame}{Figures and Discussion}
+ \begin{columns}[T,onlytextwidth]
+  \column{.55\textwidth}
+   \exhibit{2}{Insert your figure here}
+   % Replace the box with: \includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{your-figure.pdf}
+   \fbox{\parbox[c][.38\textheight][c]{.92\linewidth}{\centering Figure placeholder\\[3mm]\small PDF / PNG / JPG}}
+   \sources{Add the original source or state that this is your own figure.}
+  \column{.40\textwidth}
+   \textbf{Interpretation}
+   \begin{itemize}
+    \item State the main pattern.
+    \item Explain its relevance to the question.
+    \item Distinguish observation from explanation.
+   \end{itemize}
+ \end{columns}
+\end{frame}
+\section{Conclusion}
+\begin{frame}{Conclusion and Next Steps}
+ \begin{enumerate}
+  \item Answer the question stated in the introduction.
+  \item Summarise the evidence supporting that answer.
+  \item State limitations and the next step.
+ \end{enumerate}
+\end{frame}
+\begin{frame}{References}
+ \small
+ Add your verified references here, or replace this slide with a BibLaTeX bibliography.
+ \vspace{5mm}
+ \begin{itemize}
+  \item Author. Year. Title. Venue. DOI or URL.
+  \item Author. Year. Title. Venue. DOI or URL.
+ \end{itemize}
+\end{frame}
+\closingframe
+\end{document}

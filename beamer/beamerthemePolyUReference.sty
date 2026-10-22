@@ -1,0 +1,113 @@
+% Unofficial reference theme based on Shentao Yan's supplied PowerPoint designs.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemePolyUReference}[2026/10/22 Two PolyU-inspired styles]
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\RequirePackage{iftex}
+\newif\ifpolyuclassic
+\polyuclassictrue
+\DeclareOptionBeamer{style}{\csname polyu#1\endcsname}
+\newcommand{\polyuclassic}{\polyuclassictrue}
+\newcommand{\polyuminimal}{\polyuclassicfalse}
+\ProcessOptionsBeamer
+\definecolor{PolyUBurgundy}{HTML}{A02337}
+\definecolor{PolyUDeep}{HTML}{8F1329}
+\definecolor{PolyUBlue}{HTML}{A3CFEC}
+\definecolor{PolyUText}{HTML}{454545}
+\definecolor{PolyULight}{HTML}{E4E4E4}
+\setbeamercolor{normal text}{fg=PolyUText,bg=white}
+\setbeamercolor{structure}{fg=PolyUBurgundy}
+\setbeamercolor{alerted text}{fg=PolyUBurgundy}
+\setbeamercolor{block title}{fg=PolyUBurgundy,bg=PolyULight!40}
+\setbeamercolor{block body}{bg=PolyULight!18}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{footnote}{size=\tiny}
+% Use Cambria and Raleway when installed; retain portable fallbacks.
+\ifPDFTeX\else
+  \RequirePackage{fontspec}
+  \IfFontExistsTF{Raleway-Regular}{\setsansfont{Raleway-Regular}[BoldFont=Raleway-Bold,ItalicFont=Raleway-Italic]}{\setsansfont{TeX Gyre Heros}}
+  \IfFontExistsTF{Cambria}{\newfontfamily\polyutitlefont{Cambria}}{\newfontfamily\polyutitlefont{TeX Gyre Termes}}
+  \setbeamerfont{title}{family=\polyutitlefont}
+  \setbeamerfont{frametitle}{family=\polyutitlefont}
+\fi
+\newcommand{\polyulogo}{\includegraphics[width=37mm]{assets/polyu-logo.png}}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \ifpolyuclassic
+    \begin{beamercolorbox}[wd=\paperwidth,ht=7.5mm,dp=2mm,leftskip=8mm]{frametitle}
+      \usebeamerfont{frametitle}\insertframetitle
+    \end{beamercolorbox}
+  \else
+    \vskip2mm
+    \hspace*{-8mm}\textcolor{PolyUBurgundy}{\rule{1.5mm}{6mm}}\hspace{6.5mm}%
+    \usebeamerfont{frametitle}\insertframetitle\par\vskip1mm
+  \fi
+}
+\ifpolyuclassic
+ \setbeamercolor{frametitle}{fg=white,bg=PolyUBurgundy}
+\else
+ \setbeamercolor{frametitle}{fg=PolyUText,bg=white}
+\fi
+\setbeamertemplate{footline}{%
+ \hbox{\begin{beamercolorbox}[wd=.84\paperwidth,ht=4mm,dp=2mm,leftskip=8mm]{normal text}%
+ \tiny\insertshorttitle
+ \end{beamercolorbox}%
+ \begin{beamercolorbox}[wd=.16\paperwidth,ht=4mm,dp=2mm,rightskip=8mm plus 1fil]{normal text}%
+ \hfill\tiny\insertframenumber/\inserttotalframenumber
+ \end{beamercolorbox}}
+}
+\setbeamertemplate{title page}{%
+ \begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north west,inner sep=0] at ([xshift=6mm,yshift=-5mm]current page.north west) {\polyulogo};
+  \ifpolyuclassic
+   \fill[PolyUBurgundy] ([yshift=-23mm]current page.north west) rectangle ([yshift=10mm]current page.south east);
+   \node[anchor=west,text width=.83\paperwidth,text=white,align=left] at ([xshift=8mm,yshift=1mm]current page.west) {%
+    {\usebeamerfont{title}\inserttitle\par}\vspace{3mm}%
+    {\small\insertsubtitle\par}\vspace{5mm}%
+    {\footnotesize\insertauthor\par\insertinstitute\par\insertdate}};
+  \else
+   \node[anchor=south east,inner sep=0] at (current page.south east) {\includegraphics[width=.55\paperwidth]{assets/campus-building.png}};
+   \node[anchor=north west,text width=.76\paperwidth,align=left] at ([xshift=7mm,yshift=-20mm]current page.north west) {%
+    {\color{PolyUBurgundy}\usebeamerfont{title}\inserttitle\par}\vspace{3mm}%
+    {\small\insertsubtitle\par}};
+   \node[anchor=south west,text width=.45\paperwidth,align=left] at ([xshift=7mm,yshift=10mm]current page.south west) {%
+    \footnotesize\insertauthor\par\insertinstitute\par\vspace{2mm}\insertdate};
+  \fi
+ \end{tikzpicture}
+}
+% Numbered section index uses native Beamer TOC links.
+\setbeamertemplate{section in toc}{\leavevmode\leftskip=1mm%
+ \makebox[10mm][l]{\color{PolyUBurgundy}\Large\bfseries\ifnum\inserttocsectionnumber<10 0\fi\inserttocsectionnumber}%
+ \inserttocsection\par\vskip3mm}
+\setbeamertemplate{section in toc shaded}[default][23]
+\AtBeginSection[]{%
+ \frame[plain,noframenumbering]{
+  \ifpolyuclassic
+   \begin{columns}[c,onlytextwidth]
+    \column{.36\textwidth}{\color{PolyUBurgundy}\usebeamerfont{title}Presentation\par Outline}
+    \column{.59\textwidth}\tableofcontents[currentsection,hideallsubsections]
+   \end{columns}
+  \else
+   \begin{columns}[c,onlytextwidth]
+    \column{.58\textwidth}\tableofcontents[currentsection,hideallsubsections]
+    \column{.36\textwidth}{\usebeamerfont{title}Presentation\par Outline}
+   \end{columns}
+  \fi
+ }
+}
+\newcommand{\exhibit}[2]{\par\smallskip{\footnotesize\color{PolyUBurgundy}\textbf{Exhibit #1}\quad\color{PolyUText}#2\par}\smallskip}
+\newcommand{\sources}[1]{\par\smallskip{\tiny Source: #1\par}}
+\newcommand{\closingframe}{%
+ \frame[plain,noframenumbering]{
+  \begin{tikzpicture}[remember picture,overlay]
+   \fill[PolyUBurgundy] ([yshift=-23mm]current page.north west) rectangle ([yshift=9mm]current page.south east);
+   \node[anchor=north west,inner sep=0] at ([xshift=6mm,yshift=-5mm]current page.north west) {\polyulogo};
+   \node[anchor=west,text=white,text width=.85\paperwidth] at ([xshift=8mm]current page.west) {%
+    {\usebeamerfont{title}Questions \& Discussion\par}\vspace{5mm}\small Thank you for your attention};
+  \end{tikzpicture}
+ }
+}
