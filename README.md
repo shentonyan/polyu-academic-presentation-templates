@@ -59,6 +59,11 @@ xelatex -interaction=nonstopmode -halt-on-error minimal.tex
 
 需要两轮编译以更新目录和总页数。Windows PowerShell 也可在 `beamer/` 运行 `./build.ps1`；安装了 latexmk 的环境可以运行 `latexmk classic.tex` 或 `latexmk minimal.tex`。
 
+**建议将 `beamer/` 整个复制到自己的工作目录后再修改与编译。**
+不要只复制 `.tex`：两份示例共用 `beamerthemePolyUReference.sty`，主题还通过相对路径读取 `assets/polyu-logo.png` 和 `assets/campus-building.png`。
+`build.ps1` 会在脚本所在目录依次编译 Classic 和 Minimal 各两次；在已有示例的目录直接运行会重新生成两份 PDF。
+如果只需要一个风格，在复制后的目录执行该风格的 XeLaTeX 命令两次即可。
+
 主要依赖：`beamer`、`tikz/pgf`、`fontspec`、`booktabs`、`amsmath`、`graphicx`。缺少宏包时，请通过 TeX 发行版安装。若系统没有 Cambria 或静态版 Raleway（Raleway-Regular），主题会分别使用 TeX Gyre Termes 与 TeX Gyre Heros。
 
 ### Overleaf
