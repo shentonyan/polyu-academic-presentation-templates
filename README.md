@@ -77,6 +77,16 @@ xelatex -interaction=nonstopmode -halt-on-error minimal.tex
 
 需要安装 `ctex` 和 Fandol 字体包。中文字体由 ctex 管理，英文字体按主题设置。
 
+如需中英双语或较长的报告标题，建议保留简短页脚标题，例如：
+
+```tex
+\title[Research Seminar]{研究报告 / Research Seminar: A Longer Title}
+```
+
+两种主题的封面读取 `\inserttitle`，普通内容页页脚读取 `\insertshorttitle`，因此方括号内不必重复完整标题。启用中文字体并不会自动翻译主题中的固定英文标签；如需全中文报告，请在自己的副本中检查两份示例的目录页标题，以及 `beamerthemePolyUReference.sty` 中的章节过渡页、`Exhibit`、`Source` 和 `Questions & Discussion` 等文字。
+
+在副本中完成修改后，用 XeLaTeX 编译所选风格两次，检查封面标题换行、页脚是否越界、章节目录、总页数，以及编译日志中的缺字和溢出警告。字体可用并不等于排版已正确。
+
 ### 修改内容和风格
 
 ```tex
