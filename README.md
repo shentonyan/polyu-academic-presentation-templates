@@ -121,6 +121,12 @@ previews/
 
 两份 PDF 示例各 13 页，已使用 XeLaTeX 编译并检查版面。
 
+### 页脚编号与 PDF 页数
+
+页脚使用 Beamer 的 `\insertframenumber/\inserttotalframenumber`，显示的是计入编号的 frame，而非 PDF 阅读器中的物理页码。当前两份示例的源码均为 7 个普通 frame（含目录页和参考文献页），另有封面、4 个自动章节过渡页和结束页使用 `plain,noframenumbering`，因此 PDF 共 13 页，但普通页脚的编号分母应为 7。这不是漏页。
+
+添加 `\section{...}` 时，自动过渡页自身不增加编号；同一个普通 frame 使用 `\pause` 逐步显示时，也可能产生多个 PDF 页面而不增加 frame 数。修改内容后重新编译两次，分别核对 PDF 总页数、最后一个普通 frame 的编号及章节目录；答辩若有物理页数上限，以最终 PDF 实际页数为准。
+
 ## 来源与使用范围
 
 PowerPoint 模板由 Shentao Yan 自行设计并提供；Beamer 参考代码根据这两份模板整理。仓库面向课程与学术展示场景，欢迎在使用时注明原始设计者与仓库来源。
