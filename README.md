@@ -95,6 +95,18 @@ xelatex -interaction=nonstopmode -halt-on-error minimal.tex
 - 在 `beamerthemePolyUReference.sty` 中修改颜色、字体、页眉和封面。
 - 内容示例包括普通项目符号、双栏、数学公式、三线表、插图占位符和参考文献占位页。占位内容均需替换。
 
+### 替换双栏插图占位框
+
+两份示例的 `Figures and Discussion` 页都在左侧 `.55\textwidth` 列中预留了图框。将图表文件（例如 `my-figure.pdf`）放在所选 `.tex` 同级目录，删除该列中的 `\fbox{\parbox...}` 占位行，换成以下语句；保留 `\exhibit` 和 `\sources`，并改为真实图题与来源：
+
+```tex
+\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{my-figure.pdf}
+```
+
+- `\linewidth` 采用当前位置的排版宽度，避免按整页宽度设置固定尺寸而超出左列。
+- 同时限制宽、高并使用 `keepaspectratio`，可以在不拉伸图像的情况下容纳宽图或高图。如果图题、来源或内容仍被挤出页面，进一步减小高度，或将复杂图表拆页。
+- 矢量图表优先导出 PDF，照片用 PNG/JPG；多页 PDF 如需插入第 2 页，可在方括号中加入 `page=2`。修改后重新编译，并检查实际 PDF 中的图题、来源和坐标轴标签是否清晰。
+
 ## 文件结构
 
 ```text
