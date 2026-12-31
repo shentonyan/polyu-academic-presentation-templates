@@ -93,6 +93,13 @@ xelatex -interaction=nonstopmode -halt-on-error minimal.tex
 - `\sources{来源说明}`：添加小字号来源说明。
 - `\closingframe`：插入酒红色结束页。
 - 在 `beamerthemePolyUReference.sty` 中修改颜色、字体、页眉和封面。
+- 参考文献较多时，两份 `References` 示例页默认只有一个 frame，条目加长后可能超出版面。可以将原来的开头改为下列写法，使 Beamer 按内容自动分页，而不必不断缩小字号：
+
+  ```tex
+  \begin{frame}[allowframebreaks]{References}
+  ```
+
+  保留原有 `\end{frame}`，用真实条目替换示例文字；该选项不支持逐项出现的 overlay 动画。模板没有内置 BibLaTeX 数据库，若使用自动书目，需在自己的项目中另行配置书目文件及编译步骤。编译后检查续页标题、长 DOI/URL 的换行、最后一个条目及页脚，并确认总页数已更新。详见 [Beamer 用户手册的 frame 选项](https://mirrors.ctan.org/macros/latex/contrib/beamer/doc/beameruserguide.pdf)。
 - 内容示例包括普通项目符号、双栏、数学公式、三线表、插图占位符和参考文献占位页。占位内容均需替换。
 
 ## 文件结构
